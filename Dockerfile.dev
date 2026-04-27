@@ -1,0 +1,19 @@
+FROM python:3.14-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+# Create static and media folders for Django
+RUN mkdir -p /app/static
+RUN mkdir -p /app/media
+
+# Set up Poetry
+RUN pip install --upgrade pip
+
+COPY ./ /app/
+
+RUN pip install -r requirements.txt
+
+COPY ./ /app/

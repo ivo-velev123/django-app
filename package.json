@@ -1,0 +1,21 @@
+{
+  "name": "placeholder-django",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "sass src/main.scss static/dist/css/main.css --load-path=.",
+    "copy:assets": "cp -r node_modules/govuk-frontend/dist/govuk/assets/* static/dist/assets/",
+    "copy:js": "cp node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.js static/dist/js/",
+    "build": "mkdir -p static/dist/js && npm run build:css && npm run copy:assets && npm run copy:js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "govuk-frontend": "^6.1.0",
+    "sass": "^1.99.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "hooksConfig": {
+    "disabled": [
+      "cd '/Users/ivo.velev/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations soon '/Users/ivo.velev/mcp_agent_mail' --minutes 10",
+      "AGENT_MAIL_PROJECT='/Users/ivo.velev/mcp_agent_mail' AGENT_MAIL_AGENT='YOUR_AGENT_NAME' AGENT_MAIL_URL='http://127.0.0.1:8765/api/' AGENT_MAIL_TOKEN='11427fccea786743b1241a17c292d6c18477f42395e70a7c21831a0cb7d3cba1' AGENT_MAIL_INTERVAL='120' '/Users/ivo.velev/mcp_agent_mail/.gemini/hooks/check_inbox.sh'",
+      "cd '/Users/ivo.velev/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli list-acks --project '/Users/ivo.velev/mcp_agent_mail' --agent 'YOUR_AGENT_NAME' --limit 10",
+      "cd '/Users/ivo.velev/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations list '/Users/ivo.velev/mcp_agent_mail'",
+      "cd '/Users/ivo.velev/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli file_reservations active '/Users/ivo.velev/mcp_agent_mail'",
+      "cd '/Users/ivo.velev/mcp_agent_mail' && uv run python -m mcp_agent_mail.cli acks pending '/Users/ivo.velev/mcp_agent_mail' 'YOUR_AGENT_NAME' --limit 20"
+    ]
+  }
+}

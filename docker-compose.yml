@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./setup/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - "postgres:/var/lib/postgresql/data/"
+      - ./pg_hba.conf:/var/lib/foo/pg_hba.conf
+    command: ["postgres", "-c", "hba_file=/var/lib/foo/pg_hba.conf"]
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - 5432:5432
+
+  django:
+    build:
+      context: .
+      dockerfile: "Dockerfile.dev"
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./:/app/
+    depends_on:
+      - postgres
+    command: python3 manage.py runserver 0.0.0.0:8000
+    ports:
+      - "0.0.0.0:8000:8000"
+
+volumes:
+  postgres:
