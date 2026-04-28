@@ -9,8 +9,7 @@
 
     <link rel="icon" sizes="48x48" href="{% static 'dist/assets/images/favicon.ico' %}">
     <link rel="icon" sizes="any" href="{% static 'dist/assets/images/favicon.svg' %}" type="image/svg+xml">
-    <link rel="mask-icon" href="{% static 'dist/assets/images/govuk-icon-mask.svg' %}" color="#0b0c0c">
-    <link rel="apple-touch-icon" href="{% static 'dist/assets/images/govuk-icon-180.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'assets/images/govuk-icon.png' %}">
     <link rel="manifest" href="{% static 'dist/assets/manifest.json' %}">
 
     <link href="{% static 'dist/css/main.css' %}" rel="stylesheet">
@@ -25,18 +24,7 @@
     <header class="govuk-header" data-module="govuk-header">
         <div class="govuk-header__container govuk-width-container">
             <div class="govuk-header__logo">
-                <a href="/" class="govuk-header__link govuk-header__link--homepage">
-                    <span class="govuk-header__logotype">
-                        <span class="govuk-header__logotype-text">
-                            GOV.UK
-                        </span>
-                    </span>
-                </a>
-            </div>
-            <div class="govuk-header__content">
-                <a href="/" class="govuk-header__service-name">
-                    Django GOV.UK App
-                </a>
+                <img src="{% static 'dist/assets/images/govuk-icon.png' %}" width="80px" height="120px" alt="GOV.UK" class="govuk-header__logotype">
             </div>
         </div>
     </header>
@@ -51,12 +39,11 @@
         <div class="govuk-width-container">
             <div class="govuk-footer__meta">
                 <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
-                    <span class="govuk-footer__licence-description">
-                        All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
-                    </span>
+                    
+                        All content is available under the new 'compulsary' Counter Strike .Gov Educational System 
                 </div>
                 <div class="govuk-footer__meta-item">
-                    <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+                    <img src="{% static 'dist/assets/images/govuk-crest.png' %}" width="180" height="180" alt="GOV.UK" class="govuk-footer__logotype">
                 </div>
             </div>
         </div>

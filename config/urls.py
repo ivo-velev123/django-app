@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from core.views import index
+from core.views import index, register, confirmation
 
 urlpatterns = [
-    path('admin/', admin.site.site_urls if hasattr(admin.site, 'site_urls') else admin.site.urls),
+    path('admin/', admin.site.urls),
     path('', index, name='index'),
+    path('register/', register, name='register'),
+    path('confirmation/<int:contestant_id>/', confirmation, name='confirmation'),
 ]
