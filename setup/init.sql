@@ -1,0 +1,1 @@
+CREATE DATABASE short_term_lets_spike;

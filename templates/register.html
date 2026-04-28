@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-xl">Register for Tournament</h1>
+        <p class="govuk-body">Enter your details to register for the CS.Gov Tournament 2026.</p>
+
+        <form method="post" class="govuk-form">
+            {% csrf_token %}
+
+            <div class="govuk-form-group">
+                <label class="govuk-label govuk-label--l" for="id_name">
+                    {{ form.name.label }}
+                </label>
+                {% if form.name.errors %}
+                <div class="govuk-error-message">
+                    {{ form.name.errors.0 }}
+                </div>
+                {% endif %}
+                {{ form.name }}
+            </div>
+
+            <div class="govuk-form-group">
+                <fieldset class="govuk-fieldset">
+                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+                        <h1 class="govuk-fieldset__heading">
+                            {{ form.team.label }}
+                        </h1>
+                    </legend>
+                    {% if form.team.errors %}
+                    <div class="govuk-error-message">
+                        {{ form.team.errors.0 }}
+                    </div>
+                    {% endif %}
+                    <div class="govuk-radios" data-module="govuk-radios">
+                        {% for radio in form.team %}
+                        <div class="govuk-radios__item">
+                            {{ radio.tag }}
+                            <label class="govuk-label govuk-radios__label" for="{{ radio.id_for_label }}">
+                                {{ radio.choice_label }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="govuk-form-group">
+                <label class="govuk-label govuk-label--l" for="id_character_name">
+                    {{ form.character_name.label }}
+                </label>
+                {% if form.character_name.errors %}
+                <div class="govuk-error-message">
+                    {{ form.character_name.errors.0 }}
+                </div>
+                {% endif %}
+                {{ form.character_name }}
+            </div>
+
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+                Next
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
