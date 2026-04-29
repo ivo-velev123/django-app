@@ -1,6 +1,6 @@
 FROM node:22-bookworm AS frontend-build
 
-WORKDIR /front_end
+WORKDIR /src
 
 COPY package*.json ./
 RUN npm install -g pnpm@latest-10
@@ -23,16 +23,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --upgrade pip poetry
-
-COPY pyproject.toml poetry.lock /app/
-RUN poetry install --only main
+RUN pip install --upgrade pip
 
 COPY . /app/
-COPY --from=frontend-build /front_end/front_end/build /app/static_files/
+COPY --from=frontend-build /src/static/ /app/static_files/
 
-RUN chmod +x /app/entrypoint.sh
+RUN chmod +x /app/entrypoint-dev.sh
 
 EXPOSE 8000
 
-CMD ["/app/entrypoint.sh"]
+CMD ["/app/entrypoint-dev.sh"]

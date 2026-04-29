@@ -4,6 +4,11 @@ django-exec = docker compose exec django
 # Run on existing Django container if available otherwise a new one
 django := ${if $(shell docker ps -q -f name=django),$(django-exec),$(django-run)}
 
+ACR_NAME ?= stldevacr
+ACR_LOGIN_SERVER ?= $(ACR_NAME).azurecr.io
+IMAGE_NAME ?= stl-django
+IMAGE_TAG ?= latest
+
 build: # Build containers
 	docker compose build
 
@@ -65,3 +70,7 @@ up:
 
 down:
 	docker compose down
+
+export-env-vars:
+	echo "Exporting environment variables from .env.ci..."
+	set -o allexport; source .env.ci; set +o allexport
