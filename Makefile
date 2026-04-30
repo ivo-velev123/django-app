@@ -51,7 +51,7 @@ build-artifact:
 		docker buildx build \
 		--platform linux/amd64 \
 		-f Dockerfile \
-		-t $(ACR_LOGIN_SERVER)/$(IMAGE_NAME):$(IMAGE_TAG) \
+		-t $(ACR_LOGIN_SERVER)/$(IMAGE_NAME):$(image_tag)\
 		--push .
 		
 .PHONY: acr-login
@@ -73,4 +73,4 @@ down:
 
 export-env-vars:
 	echo "Exporting environment variables from .env.ci..."
-	set -o allexport; source .env.ci; set +o allexport
+	set -o allexport; source .env; set +o allexport

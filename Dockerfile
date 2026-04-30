@@ -24,12 +24,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --upgrade pip
+RUN pip install gunicorn
 
 COPY . /app/
-COPY --from=frontend-build /src/static/ /app/static_files/
+RUN pip install -r requirements.txt
 
-RUN chmod +x /app/entrypoint-dev.sh
+COPY --from=frontend-build /src/static/ /app/static/
+COPY entrypoint.azure.sh /app/entrypoint.azure.sh
+RUN chmod +x /app/entrypoint.azure.sh
 
+CMD ["/app/entrypoint.azure.sh"]
 EXPOSE 8000
-
-CMD ["/app/entrypoint-dev.sh"]
